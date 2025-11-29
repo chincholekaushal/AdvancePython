@@ -1,0 +1,453 @@
+Enter password: ****
+Welcome to the MySQL monitor.  Commands end with ; or \g.
+Your MySQL connection id is 8
+Server version: 8.0.43 MySQL Community Server - GPL
+
+Copyright (c) 2000, 2025, Oracle and/or its affiliates.
+
+Oracle is a registered trademark of Oracle Corporation and/or its
+affiliates. Other names may be trademarks of their respective
+owners.
+
+Type 'help;' or '\h' for help. Type '\c' to clear the current input statement.
+
+mysql> use 1281db;
+Database changed
+mysql> select *from student;
++--------+---------+-------+-------+
+| rollno | name    | city  | marks |
++--------+---------+-------+-------+
+|      1 | kaushal | dhule |    90 |
+|      2 | sunny   | pune  |    97 |
+|      3 | ketan   | pune  |    90 |
+|      5 | aryan   | NULL  |    98 |
+|      8 | tejas   | NULL  |  NULL |
++--------+---------+-------+-------+
+5 rows in set (0.03 sec)
+
+mysql> update student set marks=75 where rollno=2;
+Query OK, 1 row affected (0.01 sec)
+Rows matched: 1  Changed: 1  Warnings: 0
+
+mysql> update student set marks=10 where rollno=4;
+Query OK, 0 rows affected (0.00 sec)
+Rows matched: 0  Changed: 0  Warnings: 0
+
+mysql> select *from student;
++--------+---------+-------+-------+
+| rollno | name    | city  | marks |
++--------+---------+-------+-------+
+|      1 | kaushal | dhule |    90 |
+|      2 | sunny   | pune  |    75 |
+|      3 | ketan   | pune  |    90 |
+|      5 | aryan   | NULL  |    98 |
+|      8 | tejas   | NULL  |  NULL |
++--------+---------+-------+-------+
+5 rows in set (0.00 sec)
+
+mysql> select *from student where marks=(select max(marks) from student);
++--------+-------+------+-------+
+| rollno | name  | city | marks |
++--------+-------+------+-------+
+|      5 | aryan | NULL |    98 |
++--------+-------+------+-------+
+1 row in set (0.01 sec)
+
+mysql> update student set marks=10 where rollno=1;
+Query OK, 1 row affected (0.01 sec)
+Rows matched: 1  Changed: 1  Warnings: 0
+
+mysql> select *from student;
++--------+---------+-------+-------+
+| rollno | name    | city  | marks |
++--------+---------+-------+-------+
+|      1 | kaushal | dhule |    10 |
+|      2 | sunny   | pune  |    75 |
+|      3 | ketan   | pune  |    90 |
+|      5 | aryan   | NULL  |    98 |
+|      8 | tejas   | NULL  |  NULL |
++--------+---------+-------+-------+
+5 rows in set (0.00 sec)
+
+mysql> select *from student where marks=(select min(marks) from student);
++--------+---------+-------+-------+
+| rollno | name    | city  | marks |
++--------+---------+-------+-------+
+|      1 | kaushal | dhule |    10 |
++--------+---------+-------+-------+
+1 row in set (0.00 sec)
+
+mysql> select max(marks) from student where marks < (select max(marks) from student);
++------------+
+| max(marks) |
++------------+
+|         90 |
++------------+
+1 row in set (0.00 sec)
+
+mysql> select min(marks) from student where marks > (select min(marks) from student);
++------------+
+| min(marks) |
++------------+
+|         75 |
++------------+
+1 row in set (0.00 sec)
+
+mysql> select *from student;
++--------+---------+-------+-------+
+| rollno | name    | city  | marks |
++--------+---------+-------+-------+
+|      1 | kaushal | dhule |    10 |
+|      2 | sunny   | pune  |    75 |
+|      3 | ketan   | pune  |    90 |
+|      5 | aryan   | NULL  |    98 |
+|      8 | tejas   | NULL  |  NULL |
++--------+---------+-------+-------+
+5 rows in set (0.00 sec)
+
+mysql> select *from student where marks order by marks asc;
++--------+---------+-------+-------+
+| rollno | name    | city  | marks |
++--------+---------+-------+-------+
+|      1 | kaushal | dhule |    10 |
+|      2 | sunny   | pune  |    75 |
+|      3 | ketan   | pune  |    90 |
+|      5 | aryan   | NULL  |    98 |
++--------+---------+-------+-------+
+4 rows in set (0.00 sec)
+
+mysql> select *from student where marks order by marks desc;
++--------+---------+-------+-------+
+| rollno | name    | city  | marks |
++--------+---------+-------+-------+
+|      5 | aryan   | NULL  |    98 |
+|      3 | ketan   | pune  |    90 |
+|      2 | sunny   | pune  |    75 |
+|      1 | kaushal | dhule |    10 |
++--------+---------+-------+-------+
+4 rows in set (0.00 sec)
+
+mysql> select *from student order by city asc;
++--------+---------+-------+-------+
+| rollno | name    | city  | marks |
++--------+---------+-------+-------+
+|      5 | aryan   | NULL  |    98 |
+|      8 | tejas   | NULL  |  NULL |
+|      1 | kaushal | dhule |    10 |
+|      2 | sunny   | pune  |    75 |
+|      3 | ketan   | pune  |    90 |
++--------+---------+-------+-------+
+5 rows in set (0.01 sec)
+
+mysql> select *from student order by city desc;
++--------+---------+-------+-------+
+| rollno | name    | city  | marks |
++--------+---------+-------+-------+
+|      2 | sunny   | pune  |    75 |
+|      3 | ketan   | pune  |    90 |
+|      1 | kaushal | dhule |    10 |
+|      5 | aryan   | NULL  |    98 |
+|      8 | tejas   | NULL  |  NULL |
++--------+---------+-------+-------+
+5 rows in set (0.00 sec)
+
+mysql> select *from student order by marks desc;
++--------+---------+-------+-------+
+| rollno | name    | city  | marks |
++--------+---------+-------+-------+
+|      5 | aryan   | NULL  |    98 |
+|      3 | ketan   | pune  |    90 |
+|      2 | sunny   | pune  |    75 |
+|      1 | kaushal | dhule |    10 |
+|      8 | tejas   | NULL  |  NULL |
++--------+---------+-------+-------+
+5 rows in set (0.00 sec)
+
+mysql> select *from student order by marks asc;;
++--------+---------+-------+-------+
+| rollno | name    | city  | marks |
++--------+---------+-------+-------+
+|      8 | tejas   | NULL  |  NULL |
+|      1 | kaushal | dhule |    10 |
+|      2 | sunny   | pune  |    75 |
+|      3 | ketan   | pune  |    90 |
+|      5 | aryan   | NULL  |    98 |
++--------+---------+-------+-------+
+5 rows in set (0.00 sec)
+
+ERROR:
+No query specified
+
+mysql> select *from student order by marks asc;
++--------+---------+-------+-------+
+| rollno | name    | city  | marks |
++--------+---------+-------+-------+
+|      8 | tejas   | NULL  |  NULL |
+|      1 | kaushal | dhule |    10 |
+|      2 | sunny   | pune  |    75 |
+|      3 | ketan   | pune  |    90 |
+|      5 | aryan   | NULL  |    98 |
++--------+---------+-------+-------+
+5 rows in set (0.00 sec)
+
+mysql>  select *from student order by marks desc;
++--------+---------+-------+-------+
+| rollno | name    | city  | marks |
++--------+---------+-------+-------+
+|      5 | aryan   | NULL  |    98 |
+|      3 | ketan   | pune  |    90 |
+|      2 | sunny   | pune  |    75 |
+|      1 | kaushal | dhule |    10 |
+|      8 | tejas   | NULL  |  NULL |
++--------+---------+-------+-------+
+5 rows in set (0.00 sec)
+
+mysql>  select *from student order by marks desc limit 3;
++--------+-------+------+-------+
+| rollno | name  | city | marks |
++--------+-------+------+-------+
+|      5 | aryan | NULL |    98 |
+|      3 | ketan | pune |    90 |
+|      2 | sunny | pune |    75 |
++--------+-------+------+-------+
+3 rows in set (0.00 sec)
+
+mysql>  select *from student order by marks asc;
++--------+---------+-------+-------+
+| rollno | name    | city  | marks |
++--------+---------+-------+-------+
+|      8 | tejas   | NULL  |  NULL |
+|      1 | kaushal | dhule |    10 |
+|      2 | sunny   | pune  |    75 |
+|      3 | ketan   | pune  |    90 |
+|      5 | aryan   | NULL  |    98 |
++--------+---------+-------+-------+
+5 rows in set (0.00 sec)
+
+mysql>  select *from student order by marks asc limit 2;
++--------+---------+-------+-------+
+| rollno | name    | city  | marks |
++--------+---------+-------+-------+
+|      8 | tejas   | NULL  |  NULL |
+|      1 | kaushal | dhule |    10 |
++--------+---------+-------+-------+
+2 rows in set (0.00 sec)
+
+mysql>  select *from student order by marks desc limit 1 offset 1;
++--------+-------+------+-------+
+| rollno | name  | city | marks |
++--------+-------+------+-------+
+|      3 | ketan | pune |    90 |
++--------+-------+------+-------+
+1 row in set (0.00 sec)
+
+mysql>  select *from student order by marks asc limit 1 offset 1;
++--------+---------+-------+-------+
+| rollno | name    | city  | marks |
++--------+---------+-------+-------+
+|      1 | kaushal | dhule |    10 |
++--------+---------+-------+-------+
+1 row in set (0.00 sec)
+
+mysql>
+mysql>  select *from student order by marks limit 1 offset 1;
++--------+---------+-------+-------+
+| rollno | name    | city  | marks |
++--------+---------+-------+-------+
+|      1 | kaushal | dhule |    10 |
++--------+---------+-------+-------+
+1 row in set (0.00 sec)
+
+mysql>  select *from student  limit 3 offset 2;
++--------+-------+------+-------+
+| rollno | name  | city | marks |
++--------+-------+------+-------+
+|      3 | ketan | pune |    90 |
+|      5 | aryan | NULL |    98 |
+|      8 | tejas | NULL |  NULL |
++--------+-------+------+-------+
+3 rows in set (0.00 sec)
+
+mysql> select *from student where city is null;
++--------+-------+------+-------+
+| rollno | name  | city | marks |
++--------+-------+------+-------+
+|      5 | aryan | NULL |    98 |
+|      8 | tejas | NULL |  NULL |
++--------+-------+------+-------+
+2 rows in set (0.00 sec)
+
+mysql> select *from student where city is not null;
++--------+---------+-------+-------+
+| rollno | name    | city  | marks |
++--------+---------+-------+-------+
+|      1 | kaushal | dhule |    10 |
+|      2 | sunny   | pune  |    75 |
+|      3 | ketan   | pune  |    90 |
++--------+---------+-------+-------+
+3 rows in set (0.00 sec)
+
+mysql> show tables;
++------------------+
+| Tables_in_1281db |
++------------------+
+| emp              |
+| student          |
++------------------+
+2 rows in set (0.03 sec)
+
+mysql> select *from emp;
++------+--------+--------+------------+----------+
+| id   | name   | salary | department | location |
++------+--------+--------+------------+----------+
+|    1 | Anup   |  10000 | Dev        | pune     |
+|    2 | Rani   |  26000 | Test       | Nashik   |
+|    3 | Jay    |  18000 | Dev        | Nagpur   |
+|    4 | Vishal |  22000 | Support    | pune     |
+|    5 | Shine  |  35000 | Test       | Nagpur   |
+|    6 | Rony   |  11000 | Support    | Nagpur   |
+|    7 | Pooja  |  38000 | Dev        | Nashik   |
++------+--------+--------+------------+----------+
+7 rows in set (0.02 sec)
+
+mysql> select sum(salary) from emp group by department;
++-------------+
+| sum(salary) |
++-------------+
+|       66000 |
+|       61000 |
+|       33000 |
++-------------+
+3 rows in set (0.00 sec)
+
+mysql>  select departments,sum(salary) from emp group by department;
+ERROR 1054 (42S22): Unknown column 'departments' in 'field list'
+mysql>  select department sum(salary) from emp group by department;
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'sum(salary) from emp group by department' at line 1
+mysql> select department,sum(salary) from emp group by department;
++------------+-------------+
+| department | sum(salary) |
++------------+-------------+
+| Dev        |       66000 |
+| Test       |       61000 |
+| Support    |       33000 |
++------------+-------------+
+3 rows in set (0.00 sec)
+
+mysql>  select department,sum(salary) from emp group by department having sum(salary)>50000;
++------------+-------------+
+| department | sum(salary) |
++------------+-------------+
+| Dev        |       66000 |
+| Test       |       61000 |
++------------+-------------+
+2 rows in set (0.00 sec)
+
+mysql>  select department,sum(salary) from emp group by department having sum(salary)<50000;
++------------+-------------+
+| department | sum(salary) |
++------------+-------------+
+| Support    |       33000 |
++------------+-------------+
+1 row in set (0.00 sec)
+
+mysql>  select department,count(*) from emp group by department having count(*)>50000;
+Empty set (0.00 sec)
+
+mysql>  select department,count(salary) from emp group by department having count(salary)>50000;
+Empty set (0.00 sec)
+
+mysql>  select department,count(salary) from emp group by department having sum(salary)>50000;
++------------+---------------+
+| department | count(salary) |
++------------+---------------+
+| Dev        |             3 |
+| Test       |             2 |
++------------+---------------+
+2 rows in set (0.00 sec)
+
+mysql> show databases;
++--------------------+
+| Database           |
++--------------------+
+| 1281db             |
+| capgemini          |
+| college            |
+| colleges           |
+| information_schema |
+| mysql              |
+| performance_schema |
+| python_1281        |
+| student            |
+| sys                |
++--------------------+
+10 rows in set (0.01 sec)
+
+mysql> use capgemini;
+Database changed
+mysql> select *from employee;
++------+-------+---------+-----------------+--------+------+------------+
+| id   | name  | profile | email           | salary | age  | experience |
++------+-------+---------+-----------------+--------+------+------------+
+|    1 | rani  | dev     | rani@gmail.com  |  11000 |   43 |         27 |
+|    3 | radha | test    | radha@gmail.com |  26000 |   38 |         21 |
+|    4 | raj   | dev     | raj12@gmail.com |  51000 |   32 |         12 |
+|    5 | john  | dev     | john@gmail.com  |  51000 |   39 |         27 |
++------+-------+---------+-----------------+--------+------+------------+
+4 rows in set (0.01 sec)
+
+mysql> drop empolyee;
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'empolyee' at line 1
+mysql> drop employee;
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'employee' at line 1
+mysql> drop table employee;
+Query OK, 0 rows affected (0.02 sec)
+
+mysql> create table employee(
+    ->     id int,
+    ->     name varchar(20),
+    ->     profile varchar(20),
+    ->     email varchar(50),
+    ->     salary int,
+    ->     age int,
+    ->     experience int);
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near ')' at line 8
+mysql> create table employee(id int,name varchar(20),profile varchar(20),email varchar(20),salary int,age int,experience int);
+Query OK, 0 rows affected (0.03 sec)
+
+mysql> insert into employee
+    -> values(1,'rani','dev','rani@gmail.com',11000,43,27)
+    ->       (2,'raj','test','raj@gmail.com',21000,33,17),
+    ->       (3, 'radha','test','radha@gmail.com',26000,38,21),
+    ->       (4,'raj','dev','raj12@gmail.com',51000,32,12),
+    ->       (5,'john','dev','john@gmail.com',51000,39,27);
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near '(2,'raj','test','raj@gmail.com',21000,33,17),
+      (3, 'radha','test','radha@g' at line 3
+mysql> insert into employee values(1,'rani','dev','rani@gmail.com',11000,43,27);
+Query OK, 1 row affected (0.01 sec)
+
+mysql> insert into employee values(2,'raj','test','raj@gmail.com',21000,33,17);
+Query OK, 1 row affected (0.01 sec)
+
+mysql>  insert into employee values(3, 'radha','test','radha@gmail.com',26000,38,21);
+Query OK, 1 row affected (0.01 sec)
+
+mysql>   insert into employee values(4,'raj','dev','raj12@gmail.com',51000,32,12);
+Query OK, 1 row affected (0.00 sec)
+
+mysql>  insert into employee values(5,'john','dev','john@gmail.com',51000,39,27);
+Query OK, 1 row affected (0.01 sec)
+
+mysql> select *from employee;
++------+-------+---------+-----------------+--------+------+------------+
+| id   | name  | profile | email           | salary | age  | experience |
++------+-------+---------+-----------------+--------+------+------------+
+|    1 | rani  | dev     | rani@gmail.com  |  11000 |   43 |         27 |
+|    2 | raj   | test    | raj@gmail.com   |  21000 |   33 |         17 |
+|    3 | radha | test    | radha@gmail.com |  26000 |   38 |         21 |
+|    4 | raj   | dev     | raj12@gmail.com |  51000 |   32 |         12 |
+|    5 | john  | dev     | john@gmail.com  |  51000 |   39 |         27 |
++------+-------+---------+-----------------+--------+------+------------+
+5 rows in set (0.00 sec)
+
+mysql>

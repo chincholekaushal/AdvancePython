@@ -1,0 +1,282 @@
+Enter password: ****
+Welcome to the MySQL monitor.  Commands end with ; or \g.
+Your MySQL connection id is 8
+Server version: 8.0.43 MySQL Community Server - GPL
+
+Copyright (c) 2000, 2025, Oracle and/or its affiliates.
+
+Oracle is a registered trademark of Oracle Corporation and/or its
+affiliates. Other names may be trademarks of their respective
+owners.
+
+Type 'help;' or '\h' for help. Type '\c' to clear the current input statement.
+
+mysql> use 1281db;
+Database changed
+mysql> create table emp(id int,name varchar(20),salary int,department varchar(20),location varchar(20));
+ERROR 1050 (42S01): Table 'emp' already exists
+mysql> show tables;
++------------------+
+| Tables_in_1281db |
++------------------+
+| address          |
+| emp              |
+| person           |
+| product          |
+| stu              |
+| student          |
++------------------+
+6 rows in set (0.03 sec)
+
+mysql> select *from emp;
++------+--------+--------+------------+----------+
+| id   | name   | salary | department | location |
++------+--------+--------+------------+----------+
+|    1 | Anup   |  10000 | Dev        | pune     |
+|    2 | Rani   |  26000 | Test       | Nashik   |
+|    3 | Jay    |  18000 | Dev        | Nagpur   |
+|    4 | Vishal |  22000 | Support    | pune     |
+|    5 | Shine  |  35000 | Test       | Nagpur   |
+|    6 | Rony   |  11000 | Support    | Nagpur   |
+|    7 | Pooja  |  38000 | Dev        | Nashik   |
++------+--------+--------+------------+----------+
+7 rows in set (0.01 sec)
+
+mysql> select name from emp;
++--------+
+| name   |
++--------+
+| Anup   |
+| Rani   |
+| Jay    |
+| Vishal |
+| Shine  |
+| Rony   |
+| Pooja  |
++--------+
+7 rows in set (0.00 sec)
+
+mysql> select count(*) as total_emp from emp;
++-----------+
+| total_emp |
++-----------+
+|         7 |
++-----------+
+1 row in set (0.01 sec)
+
+mysql> select distinct department from emp;
++------------+
+| department |
++------------+
+| Dev        |
+| Test       |
+| Support    |
++------------+
+3 rows in set (0.00 sec)
+
+mysql> select department,count(*) as total_emp from emp group by department;
++------------+-----------+
+| department | total_emp |
++------------+-----------+
+| Dev        |         3 |
+| Test       |         2 |
+| Support    |         2 |
++------------+-----------+
+3 rows in set (0.00 sec)
+
+mysql> select name,salary form emp order by salary desc limit 1;
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'emp order by salary desc limit 1' at line 1
+mysql>  select name salary form emp order by salary desc limit 1;
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'form emp order by salary desc limit 1' at line 1
+mysql>  select max(salary) from emp;
++-------------+
+| max(salary) |
++-------------+
+|       38000 |
++-------------+
+1 row in set (0.00 sec)
+
+mysql>  select min(salary) from emp;
++-------------+
+| min(salary) |
++-------------+
+|       10000 |
++-------------+
+1 row in set (0.00 sec)
+
+mysql> select name,salary from emp order by salary desc limit 1;
++-------+--------+
+| name  | salary |
++-------+--------+
+| Pooja |  38000 |
++-------+--------+
+1 row in set (0.00 sec)
+
+mysql>  select name,salary from emp order by salary asc limit 1;
++------+--------+
+| name | salary |
++------+--------+
+| Anup |  10000 |
++------+--------+
+1 row in set (0.00 sec)
+
+mysql> select count(*) emp from emp where salary>20000;
++-----+
+| emp |
++-----+
+|   4 |
++-----+
+1 row in set (0.00 sec)
+
+mysql> select avg(salary) as from emp;
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'from emp' at line 1
+mysql> select avg(salary) as from emp;
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'from emp' at line 1
+mysql> select avg(salary) from emp;
++-------------+
+| avg(salary) |
++-------------+
+|  22857.1429 |
++-------------+
+1 row in set (0.00 sec)
+
+mysql> select name,salary from emp order by salary asc limit 5;
++--------+--------+
+| name   | salary |
++--------+--------+
+| Anup   |  10000 |
+| Rony   |  11000 |
+| Jay    |  18000 |
+| Vishal |  22000 |
+| Rani   |  26000 |
++--------+--------+
+5 rows in set (0.00 sec)
+
+mysql> select *from emp where department='marketing';
+Empty set (0.00 sec)
+
+mysql> select *from emp where salary between 15000 and 25000;
++------+--------+--------+------------+----------+
+| id   | name   | salary | department | location |
++------+--------+--------+------------+----------+
+|    3 | Jay    |  18000 | Dev        | Nagpur   |
+|    4 | Vishal |  22000 | Support    | pune     |
++------+--------+--------+------------+----------+
+2 rows in set (0.00 sec)
+
+mysql>  select *from emp where salary is null;
+Empty set (0.00 sec)
+
+mysql>  select *from emp where name like '%j';
+Empty set (0.00 sec)
+
+mysql>  select *from emp where name like 'j%';
++------+------+--------+------------+----------+
+| id   | name | salary | department | location |
++------+------+--------+------------+----------+
+|    3 | Jay  |  18000 | Dev        | Nagpur   |
++------+------+--------+------------+----------+
+1 row in set (0.00 sec)
+
+mysql> select name,salary from emp order by salary desc;
++--------+--------+
+| name   | salary |
++--------+--------+
+| Pooja  |  38000 |
+| Shine  |  35000 |
+| Rani   |  26000 |
+| Vishal |  22000 |
+| Jay    |  18000 |
+| Rony   |  11000 |
+| Anup   |  10000 |
++--------+--------+
+7 rows in set (0.00 sec)
+
+mysql> select sum(salary) from emp;
++-------------+
+| sum(salary) |
++-------------+
+|      160000 |
++-------------+
+1 row in set (0.00 sec)
+
+mysql> select name,count(*) from emp group by name having count(*) >1;
+Empty set (0.01 sec)
+
+mysql>  select *from emp where location='pune';
++------+--------+--------+------------+----------+
+| id   | name   | salary | department | location |
++------+--------+--------+------------+----------+
+|    1 | Anup   |  10000 | Dev        | pune     |
+|    4 | Vishal |  22000 | Support    | pune     |
++------+--------+--------+------------+----------+
+2 rows in set (0.00 sec)
+
+mysql> select *from emp where department='dev';
++------+-------+--------+------------+----------+
+| id   | name  | salary | department | location |
++------+-------+--------+------------+----------+
+|    1 | Anup  |  10000 | Dev        | pune     |
+|    3 | Jay   |  18000 | Dev        | Nagpur   |
+|    7 | Pooja |  38000 | Dev        | Nashik   |
++------+-------+--------+------------+----------+
+3 rows in set (0.00 sec)
+
+mysql> select *from emp where salary > (select avg(salary) from emp);
++------+-------+--------+------------+----------+
+| id   | name  | salary | department | location |
++------+-------+--------+------------+----------+
+|    2 | Rani  |  26000 | Test       | Nashik   |
+|    5 | Shine |  35000 | Test       | Nagpur   |
+|    7 | Pooja |  38000 | Dev        | Nashik   |
++------+-------+--------+------------+----------+
+3 rows in set (0.01 sec)
+
+mysql>  select *from emp where department='test' order by salary asc limit 1;
++------+------+--------+------------+----------+
+| id   | name | salary | department | location |
++------+------+--------+------------+----------+
+|    2 | Rani |  26000 | Test       | Nashik   |
++------+------+--------+------------+----------+
+1 row in set (0.00 sec)
+
+mysql> 'select *from emp where year=2023;
+    '> select *from emp where year=2023;
+    '>
+    '> select *from emp where year = 2023;
+    '> '
+    -> select *from emp where year=2023;
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near ''select *from emp where year=2023;
+select *from emp where year=2023;
+
+select *fr' at line 1
+mysql> select department,sum(salary) as from emp where department in ('dev','support') group by department;
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'from emp where department in ('dev','support') group by department' at line 1
+mysql>  select department,sum(salary) from emp where department in ('dev','support') group by department;
++------------+-------------+
+| department | sum(salary) |
++------------+-------------+
+| Dev        |       66000 |
+| Support    |       33000 |
++------------+-------------+
+2 rows in set (0.01 sec)
+
+mysql> select *from emp where salary > (select avg(salary) from emp where department='dev');
++------+-------+--------+------------+----------+
+| id   | name  | salary | department | location |
++------+-------+--------+------------+----------+
+|    2 | Rani  |  26000 | Test       | Nashik   |
+|    5 | Shine |  35000 | Test       | Nagpur   |
+|    7 | Pooja |  38000 | Dev        | Nashik   |
++------+-------+--------+------------+----------+
+3 rows in set (0.00 sec)
+
+mysql> select sum(salary) from emp where location='pune';
++-------------+
+| sum(salary) |
++-------------+
+|       32000 |
++-------------+
+1 row in set (0.00 sec)
+
+mysql>

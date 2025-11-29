@@ -1,0 +1,191 @@
+mysql> create database capgemini;
+Query OK, 1 row affected (0.01 sec)
+
+mysql> show databases;
++--------------------+
+| Database           |
++--------------------+
+| 1281db             |
+| capgemini          |
+| college            |
+| colleges           |
+| information_schema |
+| mysql              |
+| performance_schema |
+| python_1281        |
+| student            |
+| sys                |
++--------------------+
+10 rows in set (0.00 sec)
+
+mysql> use capgemini;
+Database changed
+mysql> create table empolyee(id int,name varchar(20),email varchar(20),salary int,age int,experience int);
+Query OK, 0 rows affected (0.03 sec)
+
+mysql> insert into empolyee values(1,'rani','dev','rani@gmail.com',11000,43,27);
+ERROR 1136 (21S01): Column count doesn't match value count at row 1
+mysql> create table empolyee(id int,name varchar(20),profile varchar(20),email varchar(20),salary int,age int,experience int);
+ERROR 1050 (42S01): Table 'empolyee' already exists
+mysql>  insert into empolyee values(1,'rani','dev','rani@gmail.com',11000,43,27);
+ERROR 1136 (21S01): Column count doesn't match value count at row 1
+mysql> drop table empolyee;
+Query OK, 0 rows affected (0.01 sec)
+
+mysql> create table empolyee(id int,name varchar(20),profile varchar(20),email varchar(20),salary int,age int,experience int);
+Query OK, 0 rows affected (0.03 sec)
+
+mysql> insert into empolyee values(1,'rani','dev','rani@gmail.com',11000,43,27);
+Query OK, 1 row affected (0.01 sec)
+
+mysql> insert into empolyee values(2,'raj','test','raj@gmail.com',21000,33,17);
+Query OK, 1 row affected (0.00 sec)
+mysql> insert into empolyee values(3,'radha','test','radha@gmail.com',26000,38,21);
+Query OK, 1 row affected (0.00 sec)
+
+mysql> insert into empolyee values(4,'raj','dev','raj12@gmail.com',51000,32,12);
+Query OK, 1 row affected (0.01 sec)
+
+mysql> insert into empolyee values(5,'john','dev','john@gmail.com',51000,39,27);
+Query OK, 1 row affected (0.00 sec)
+
+mysql> select *from empolyee;
++------+-------+---------+-----------------+--------+------+------------+
+| id   | name  | profile | email           | salary | age  | experience |
++------+-------+---------+-----------------+--------+------+------------+
+|    1 | rani  | dev     | rani@gmail.com  |  11000 |   43 |         27 |
+|    2 | raj   | test    | raj@gmail.com   |  21000 |   33 |         17 |
+|    3 | radha | test    | radha@gmail.com |  26000 |   38 |         21 |
+|    4 | raj   | dev     | raj12@gmail.com |  51000 |   32 |         12 |
+|    5 | john  | dev     | john@gmail.com  |  51000 |   39 |         27 |
++------+-------+---------+-----------------+--------+------+------------+
+5 rows in set (0.00 sec)
+
+mysql> select *from empolyee where salary>20000;
++------+-------+---------+-----------------+--------+------+------------+
+| id   | name  | profile | email           | salary | age  | experience |
++------+-------+---------+-----------------+--------+------+------------+
+|    2 | raj   | test    | raj@gmail.com   |  21000 |   33 |         17 |
+|    3 | radha | test    | radha@gmail.com |  26000 |   38 |         21 |
+|    4 | raj   | dev     | raj12@gmail.com |  51000 |   32 |         12 |
+|    5 | john  | dev     | john@gmail.com  |  51000 |   39 |         27 |
++------+-------+---------+-----------------+--------+------+------------+
+4 rows in set (0.00 sec)
+
+mysql> select *from empolyee whwere salary=51000;
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'salary=51000' at line 1
+mysql> select *from empolyee where salary=51000;
++------+------+---------+-----------------+--------+------+------------+
+| id   | name | profile | email           | salary | age  | experience |
++------+------+---------+-----------------+--------+------+------------+
+|    4 | raj  | dev     | raj12@gmail.com |  51000 |   32 |         12 |
+|    5 | john | dev     | john@gmail.com  |  51000 |   39 |         27 |
++------+------+---------+-----------------+--------+------+------------+
+2 rows in set (0.00 sec)
+
+mysql> select *from empolyee where age>35;
++------+-------+---------+-----------------+--------+------+------------+
+| id   | name  | profile | email           | salary | age  | experience |
++------+-------+---------+-----------------+--------+------+------------+
+|    1 | rani  | dev     | rani@gmail.com  |  11000 |   43 |         27 |
+|    3 | radha | test    | radha@gmail.com |  26000 |   38 |         21 |
+|    5 | john  | dev     | john@gmail.com  |  51000 |   39 |         27 |
++------+-------+---------+-----------------+--------+------+------------+
+3 rows in set (0.00 sec)
+
+mysql> select name,experience from empolyee where age>35;
++-------+------------+
+| name  | experience |
++-------+------------+
+| rani  |         27 |
+| radha |         21 |
+| john  |         27 |
++-------+------------+
+3 rows in set (0.00 sec)
+
+mysql> select *from empolyee where profile='dev';
++------+------+---------+-----------------+--------+------+------------+
+| id   | name | profile | email           | salary | age  | experience |
++------+------+---------+-----------------+--------+------+------------+
+|    1 | rani | dev     | rani@gmail.com  |  11000 |   43 |         27 |
+|    4 | raj  | dev     | raj12@gmail.com |  51000 |   32 |         12 |
+|    5 | john | dev     | john@gmail.com  |  51000 |   39 |         27 |
++------+------+---------+-----------------+--------+------+------------+
+3 rows in set (0.00 sec)
+
+mysql>  select name from empolyee where profile='test';
++-------+
+| name  |
++-------+
+| raj   |
+| radha |
++-------+
+2 rows in set (0.00 sec)
+
+mysql> select *from empolyee where salary>=25000;
++------+-------+---------+-----------------+--------+------+------------+
+| id   | name  | profile | email           | salary | age  | experience |
++------+-------+---------+-----------------+--------+------+------------+
+|    3 | radha | test    | radha@gmail.com |  26000 |   38 |         21 |
+|    4 | raj   | dev     | raj12@gmail.com |  51000 |   32 |         12 |
+|    5 | john  | dev     | john@gmail.com  |  51000 |   39 |         27 |
++------+-------+---------+-----------------+--------+------+------------+
+3 rows in set (0.00 sec)
+
+mysql> select name,email from empolyee salary!=51000;
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near '!=51000' at line 1
+mysql> select name,email from empolyee where salary!=51000;
++-------+-----------------+
+| name  | email           |
++-------+-----------------+
+| rani  | rani@gmail.com  |
+| raj   | raj@gmail.com   |
+| radha | radha@gmail.com |
++-------+-----------------+
+3 rows in set (0.00 sec)
+
+mysql> update empolyee set salary=salary+10000 where experience<20;
+Query OK, 2 rows affected (0.00 sec)
+Rows matched: 2  Changed: 2  Warnings: 0
+
+mysql> select *from empolyee;
++------+-------+---------+-----------------+--------+------+------------+
+| id   | name  | profile | email           | salary | age  | experience |
++------+-------+---------+-----------------+--------+------+------------+
+|    1 | rani  | dev     | rani@gmail.com  |  11000 |   43 |         27 |
+|    2 | raj   | test    | raj@gmail.com   |  31000 |   33 |         17 |
+|    3 | radha | test    | radha@gmail.com |  26000 |   38 |         21 |
+|    4 | raj   | dev     | raj12@gmail.com |  61000 |   32 |         12 |
+|    5 | john  | dev     | john@gmail.com  |  51000 |   39 |         27 |
++------+-------+---------+-----------------+--------+------+------------+
+5 rows in set (0.00 sec)
+
+mysql> delete from employee where experience=21;
+Query OK, 1 row affected (0.00 sec)
+
+mysql> select *from employee;
++------+------+---------+-----------------+--------+------+------------+
+| id   | name | profile | email           | salary | age  | experience |
++------+------+---------+-----------------+--------+------+------------+
+|    1 | rani | dev     | rani@gmail.com  |  11000 |   43 |         27 |
+|    2 | raj  | test    | raj@gmail.com   |  21000 |   33 |         17 |
+|    4 | raj  | dev     | raj12@gmail.com |  51000 |   32 |         12 |
+|    5 | john | dev     | john@gmail.com  |  51000 |   39 |         27 |
++------+------+---------+-----------------+--------+------+------------+
+4 rows in set (0.00 sec)
+
+mysql> update employee set salary=salary-21000 where name='john';
+Query OK, 1 row affected (0.01 sec)
+Rows matched: 1  Changed: 1  Warnings: 0
+
+mysql> select *from employee;
++------+------+---------+-----------------+--------+------+------------+
+| id   | name | profile | email           | salary | age  | experience |
++------+------+---------+-----------------+--------+------+------------+
+|    1 | rani | dev     | rani@gmail.com  |  11000 |   43 |         27 |
+|    2 | raj  | test    | raj@gmail.com   |  21000 |   33 |         17 |
+|    4 | raj  | dev     | raj12@gmail.com |  51000 |   32 |         12 |
+|    5 | john | dev     | john@gmail.com  |  30000 |   39 |         27 |
++------+------+---------+-----------------+--------+------+------------+
+4 rows in set (0.00 sec)
+

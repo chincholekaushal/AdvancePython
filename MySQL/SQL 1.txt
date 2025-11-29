@@ -1,0 +1,184 @@
+
+Welcome to the MySQL monitor.  Commands end with ; or \g.
+Your MySQL connection id is 8
+Server version: 8.0.43 MySQL Community Server - GPL
+
+Copyright (c) 2000, 2025, Oracle and/or its affiliates.
+
+Oracle is a registered trademark of Oracle Corporation and/or its
+affiliates. Other names may be trademarks of their respective
+owners.
+
+Type 'help;' or '\h' for help. Type '\c' to clear the current input statement.
+
+mysql> create database 1281db;
+Query OK, 1 row affected (0.01 sec)
+
+mysql> show database;
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'database' at line 1
+mysql> show databases;
++--------------------+
+| Database           |
++--------------------+
+| 1281db             |
+| college            |
+| colleges           |
+| information_schema |
+| mysql              |
+| performance_schema |
+| python_1281        |
+| student            |
+| sys                |
++--------------------+
+9 rows in set (0.01 sec)
+
+mysql> use 1281db;
+Database changed
+mysql> create table student(rollno int,name varchar(20),city varchar(20),marks int);
+Query OK, 0 rows affected (0.03 sec)
+
+mysql> desc student;
++--------+-------------+------+-----+---------+-------+
+| Field  | Type        | Null | Key | Default | Extra |
++--------+-------------+------+-----+---------+-------+
+| rollno | int         | YES  |     | NULL    |       |
+| name   | varchar(20) | YES  |     | NULL    |       |
+| city   | varchar(20) | YES  |     | NULL    |       |
+| marks  | int         | YES  |     | NULL    |       |
++--------+-------------+------+-----+---------+-------+
+4 rows in set (0.01 sec)
+
+mysql> insert into student values(1,'kaushal','dhule',67);
+Query OK, 1 row affected (0.01 sec)
+
+mysql> insert into student values(2,'sunny','pune',87);
+Query OK, 1 row affected (0.01 sec)
+
+mysql> insert into student values(3,'ketan','nashik',65) ,(4,'umesh','mumbai',56);
+Query OK, 2 rows affected (0.01 sec)
+Records: 2  Duplicates: 0  Warnings: 0
+
+mysql> insert into student(rollno,name,marks) values(5,'aryan',98);
+Query OK, 1 row affected (0.01 sec)
+
+mysql> insert into student(rollno,name) values(8,'tejas');
+Query OK, 1 row affected (0.01 sec)
+
+mysql> select *from student;
++--------+---------+--------+-------+
+| rollno | name    | city   | marks |
++--------+---------+--------+-------+
+|      1 | kaushal | dhule  |    67 |
+|      2 | sunny   | pune   |    87 |
+|      3 | ketan   | nashik |    65 |
+|      4 | umesh   | mumbai |    56 |
+|      5 | aryan   | NULL   |    98 |
+|      8 | tejas   | NULL   |  NULL |
++--------+---------+--------+-------+
+6 rows in set (0.00 sec)
+
+mysql> select *from student where marks>60;
++--------+---------+--------+-------+
+| rollno | name    | city   | marks |
++--------+---------+--------+-------+
+|      1 | kaushal | dhule  |    67 |
+|      2 | sunny   | pune   |    87 |
+|      3 | ketan   | nashik |    65 |
+|      5 | aryan   | NULL   |    98 |
++--------+---------+--------+-------+
+4 rows in set (0.00 sec)
+
+mysql> select *from student where marks<60;
++--------+-------+--------+-------+
+| rollno | name  | city   | marks |
++--------+-------+--------+-------+
+|      4 | umesh | mumbai |    56 |
++--------+-------+--------+-------+
+1 row in set (0.00 sec)
+
+mysql> select *from student where city='pune';
++--------+-------+------+-------+
+| rollno | name  | city | marks |
++--------+-------+------+-------+
+|      2 | sunny | pune |    87 |
++--------+-------+------+-------+
+1 row in set (0.00 sec)
+
+mysql> select *from student where city!='pune';
++--------+---------+--------+-------+
+| rollno | name    | city   | marks |
++--------+---------+--------+-------+
+|      1 | kaushal | dhule  |    67 |
+|      3 | ketan   | nashik |    65 |
+|      4 | umesh   | mumbai |    56 |
++--------+---------+--------+-------+
+3 rows in set (0.00 sec)
+
+mysql> delete from student where rollno=4
+    -> ;
+Query OK, 1 row affected (0.01 sec)
+
+mysql> select *from student;
++--------+---------+--------+-------+
+| rollno | name    | city   | marks |
++--------+---------+--------+-------+
+|      1 | kaushal | dhule  |    67 |
+|      2 | sunny   | pune   |    87 |
+|      3 | ketan   | nashik |    65 |
+|      5 | aryan   | NULL   |    98 |
+|      8 | tejas   | NULL   |  NULL |
++--------+---------+--------+-------+
+5 rows in set (0.00 sec)
+
+mysql> update student set marks=90 where rollno=1;
+Query OK, 1 row affected (0.01 sec)
+Rows matched: 1  Changed: 1  Warnings: 0
+
+mysql> select *from student;
++--------+---------+--------+-------+
+| rollno | name    | city   | marks |
++--------+---------+--------+-------+
+|      1 | kaushal | dhule  |    90 |
+|      2 | sunny   | pune   |    87 |
+|      3 | ketan   | nashik |    65 |
+|      5 | aryan   | NULL   |    98 |
+|      8 | tejas   | NULL   |  NULL |
++--------+---------+--------+-------+
+5 rows in set (0.00 sec)
+
+mysql> update student set city='pune',marks=80 where rollno=3;
+Query OK, 1 row affected (0.00 sec)
+Rows matched: 1  Changed: 1  Warnings: 0
+
+mysql> select *from student;
++--------+---------+-------+-------+
+| rollno | name    | city  | marks |
++--------+---------+-------+-------+
+|      1 | kaushal | dhule |    90 |
+|      2 | sunny   | pune  |    87 |
+|      3 | ketan   | pune  |    80 |
+|      5 | aryan   | NULL  |    98 |
+|      8 | tejas   | NULL  |  NULL |
++--------+---------+-------+-------+
+5 rows in set (0.00 sec)
+
+mysql> update student set marks
+    -> +10 where city='pune';
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near '+10 where city='pune'' at line 2
+mysql> update student set marks+10 where city='pune';
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near '+10 where city='pune'' at line 1
+mysql> update student set marks=marks+10 where city='pune';
+Query OK, 2 rows affected (0.01 sec)
+Rows matched: 2  Changed: 2  Warnings: 0
+
+mysql> select *from student;
++--------+---------+-------+-------+
+| rollno | name    | city  | marks |
++--------+---------+-------+-------+
+|      1 | kaushal | dhule |    90 |
+|      2 | sunny   | pune  |    97 |
+|      3 | ketan   | pune  |    90 |
+|      5 | aryan   | NULL  |    98 |
+|      8 | tejas   | NULL  |  NULL |
++--------+---------+-------+-------+
+5 rows in set (0.00 sec)
